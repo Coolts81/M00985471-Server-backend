@@ -101,9 +101,14 @@ let SchoolSubjects = [
                     avaliability: 5,
                 },
             ];
+
+//Logger middleware
+app.use(function(request, response, next){
+    console.log("In comes a request to: " + request.method + request.url);
+    next();
+})
             
 app.get("/lessons", function(request, response){
-    console.log("In comes a request to: " + request.url);
     response.json(SchoolSubjects);
 });
 
