@@ -1,6 +1,7 @@
 var express = require("express");
 var cors = require("cors");
 var app = express();
+var path = require("path");
 
 app.use(cors());
 
@@ -104,9 +105,18 @@ let SchoolSubjects = [
 
 //Logger middleware
 app.use(function(request, response, next){
-    console.log("In comes a request to: " + request.method + request.url);
+    console.log("In comes a request to: " + request.method + " " + request.url);
     next();
-})
+});
+
+//Static files middleware
+var publicPath = path.resolve(__dirname, "StaticFiles");
+//Sends static files from the image publicPath directory
+app.use("/images", express.static(publicPath));
+//If file not found, return error message
+app.use("/images", function(request, response){
+    response.status(404).send("Image not found!");
+});
             
 app.get("/lessons", function(request, response){
     response.json(SchoolSubjects);
@@ -114,8 +124,8 @@ app.get("/lessons", function(request, response){
 
 app.use(function(request, response, next){
     response.status(404).send("Page not found");
-})
+});
 
 app.listen(3000, function(){
     console.log("App started on port 3000");
-})
+});
