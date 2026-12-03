@@ -102,11 +102,14 @@ let SchoolSubjects = [
                 },
             ];
             
-
-app.use(function(request, response){
+app.get("/lessons", function(request, response){
     console.log("In comes a request to: " + request.url);
     response.json(SchoolSubjects);
 });
+
+app.use(function(request, response, next){
+    response.status(404).send("Page not found");
+})
 
 app.listen(3000, function(){
     console.log("App started on port 3000");
