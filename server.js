@@ -4,6 +4,7 @@ var app = express();
 var path = require("path");
 
 app.use(cors());
+app.use(express.json());
 
 let SchoolSubjects = [
     {
@@ -116,6 +117,12 @@ app.use("/images", express.static(publicPath));
 //If file not found, return error message
 app.use("/images", function(request, response){
     response.status(404).send("Image not found!");
+});
+
+app.post("/subjectorders", function(request, response){
+    let mainbody = request.body;
+    console.log("Received order" + "\nFirst Name: " + mainbody.firstname + "\nLast Name: " + mainbody.lastname + "\nPhone Number: " + mainbody.phonenumber);
+    response.json({message: "Order received!"});
 });
             
 app.get("/lessons", function(request, response){
