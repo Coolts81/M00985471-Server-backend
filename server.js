@@ -121,7 +121,7 @@ app.use("/images", function(request, response){
 
 app.post("/subjectorders", function(request, response){
     let mainbody = request.body;
-    console.log("Received order" + "\nFirst Name: " + mainbody.firstname + "\nLast Name: " + mainbody.lastname + "\nPhone Number: " + mainbody.phonenumber);
+    console.log("Received order" + "\nFirst Name: " + mainbody.firstname + "\nLast Name: " + mainbody.lastname + "\nPhone Number: " + mainbody.phonenumber + "\ncartID: " + mainbody.cartID);
     response.json({message: "Order received!"});
 });
             
