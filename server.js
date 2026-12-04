@@ -13,7 +13,7 @@ let SchoolSubjects = [
                     description2: "Maths is the language in which God has written the universe",
                     Location: "Hendon, United Kingdom",
                     price: 200,
-                    image: 'School Images/Maths.png',
+                    image: 'images/Maths.png',
                     avaliability: 5,
                 },
                 {
@@ -22,7 +22,7 @@ let SchoolSubjects = [
                     description: "Purchase english if your child is interested to improve in writing, reading, spelling, poetry and communication",
                     Location: "Hendon, United Kingdom",
                     price: 200,
-                    image: 'School Images/English.png',
+                    image: 'images/English.png',
                     avaliability: 5,
                 },
                 {
@@ -32,7 +32,7 @@ let SchoolSubjects = [
                     description2: "You'll explore experiements, chemicals, nature, earth and more!",
                     Location: "Hendon, United Kingdom",
                     price: 200,
-                    image: 'School Images/Science.png',
+                    image: 'images/Science.png',
                     avaliability: 5,
                 },
                 {
@@ -41,7 +41,7 @@ let SchoolSubjects = [
                     description: "Do you love technology and want to improve your tech skills, do you want to be best at coding, theory and curious about how gadgets, apps and games work. Join our computer science study",
                     Location: "Hendon, United Kingdom",
                     price: 250,
-                    image: 'School Images/Computer Science.png',
+                    image: 'images/Computer Science.png',
                     avaliability: 5, 
                 },
                 {
@@ -51,7 +51,7 @@ let SchoolSubjects = [
                     description2: "Figuring out how the economy works and where money comes from",
                     Location: "Hendon, United Kingdom",
                     price: 150,
-                    image: 'School Images/Economics.png',
+                    image: 'images/Economics.png',
                     avaliability: 5,
                 },
                 {
@@ -60,7 +60,7 @@ let SchoolSubjects = [
                     description: "Understanding how the world works, elements that contains the earth making in terms of oceans, countries, capital, cities. Studying human and physical geograpghy to do with farming, cities, trade, climate change",
                     Location: "Hendon, United Kingdom",
                     price: 100,
-                    image: 'School Images/Geography.png',
+                    image: 'images/Geography.png',
                     avaliability: 5,
                 },
                 {
@@ -70,7 +70,7 @@ let SchoolSubjects = [
                     description2: "Learning about the history that shapes britain, russia, germany, china and other countries involved",
                     Location: "Hendon, United Kingdom",
                     price: 150,
-                    image: 'School Images/History.png',
+                    image: 'images/History.png',
                     avaliability: 5,
                 },
                 {
@@ -80,7 +80,7 @@ let SchoolSubjects = [
                     description2: "Interested in the study of religions and about God, this course is for you!",
                     Location: "Hendon, United Kingdom",
                     price: 100,
-                    image: 'School Images/Religious Studies.png',
+                    image: 'images/Religious Studies.png',
                     avaliability: 5,
                 },
                 {
@@ -89,7 +89,7 @@ let SchoolSubjects = [
                     description: "Design and Technology (DT) is about designing, creating and developing practical products using creativity, technical knowledge, materials and problem-solving skills to meet everyday needs.",
                     Location: "Hendon, United Kingdom",
                     price: 100,
-                    image: 'School Images/Design and Technology.png',
+                    image: 'images/Design and Technology.png',
                     avaliability: 5,
                 },
                 {
@@ -98,7 +98,7 @@ let SchoolSubjects = [
                     description: "Physical Education (PE) is about developing physical fitness, learning sports skills and understanding the importance of exercise, teamwork and a healthy lifestyle",
                     Location: "Hendon, United Kingdom",
                     price: 100,
-                    image: 'School Images/Physical Education.png',
+                    image: 'images/Physical Education.png',
                     avaliability: 5,
                 },
             ];
