@@ -148,7 +148,7 @@ app.put("/lessons/:_id", async function(request, response) {
 });
 
 app.get("/lessons", async function(request, response){
-    let collection = await databaseName.collection("Lessons");
+    let collection = await DatabaseName.collection("Lessons");
     let results = await collection.find({}).toArray();
     response.json(results);
 });
