@@ -138,7 +138,7 @@ app.put("/lessons/:_id", async function(request, response) {
     let collection = await DatabaseName.collection("Lessons");
     let tempid = request.params._id;
 
-    const query = {_id: new objectId(tempid)};
+    const query = {_id: new ObjectId(tempid)};
     const updates = {
         $set: request.body
     };
