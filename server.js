@@ -1,3 +1,10 @@
+require('dotenv').config({ path: './config.env' });
+const { MongoClient } = require('mongodb');
+const uri = process.env.MongoDB_Prefix + process.env.MongoDB_Username + ":" + process.env.MongoDB_Password + process.env.MongoDB_URL;
+const client = new MongoClient(uri);
+
+const DatabaseName = client.db("SchoolProducts");
+
 var express = require("express");
 var cors = require("cors");
 var app = express();
@@ -125,8 +132,10 @@ app.post("/subjectorders", function(request, response){
     response.json({message: "Order received!"});
 });
             
-app.get("/lessons", function(request, response){
-    response.json(SchoolSubjects);
+app.get("/lessons", async function(request, response){
+    let collection = await databaseName.collection("Lessons");
+    let results = await collection.find({}).toArray();
+    response.json(results);
 });
 
 app.use(function(request, response, next){
