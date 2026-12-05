@@ -126,10 +126,11 @@ app.use("/images", function(request, response){
     response.status(404).send("Image not found!");
 });
 
-app.post("/subjectorders", function(request, response){
+app.post("/subjectorders", async function(request, response){
     let mainbody = request.body;
-    console.log("Received order" + "\nFirst Name: " + mainbody.firstname + "\nLast Name: " + mainbody.lastname + "\nPhone Number: " + mainbody.phonenumber + "\ncartID: " + mainbody.cartID);
-    response.json({message: "Order received!"});
+    let collection = DatabaseName.collection("Orders");
+    let result = await collection.insertOne(mainbody);
+    response.json(result);
 });
             
 app.get("/lessons", async function(request, response){
