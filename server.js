@@ -132,7 +132,21 @@ app.post("/subjectorders", async function(request, response){
     let result = await collection.insertOne(mainbody);
     response.json(result);
 });
-            
+
+app.put("/lessons/:_id", async function(request, response) {
+    var mainbody = request.body;
+    let collection = await DatabaseName.collection("Lessons");
+    let tempid = request.params._id;
+
+    const query = {_id: new objectId(tempid)};
+    const updates = {
+        $set: request.body
+    };
+    result = await collection.updateOne(query, updates);
+    response.send(result);
+    console.log(result);
+});
+
 app.get("/lessons", async function(request, response){
     let collection = await databaseName.collection("Lessons");
     let results = await collection.find({}).toArray();
