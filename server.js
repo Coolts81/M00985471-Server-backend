@@ -1,4 +1,6 @@
 var express = require("express");
+
+const port = process.env.PORT || 3000;
 var app = express();
 var cors = require("cors");
 var path = require("path");
@@ -111,6 +113,10 @@ let SchoolSubjects = [
                 },
             ];
 
+app.listen(port, function(){
+    console.log("App started on port " + port);
+});
+
 //Logger middleware
 app.use(function(request, response, next){
     console.log("In comes a request to: " + request.method + " " + request.url);
@@ -155,8 +161,4 @@ app.get("/lessons", async function(request, response){
 
 app.use(function(request, response, next){
     response.status(404).send("Page not found");
-});
-
-app.listen(3000, function(){
-    console.log("App started on port 3000");
 });
