@@ -1,14 +1,14 @@
+var express = require("express");
+var app = express();
+var cors = require("cors");
+var path = require("path");
+
 require('dotenv').config({ path: './config.env' });
+
 const { MongoClient } = require('mongodb');
 const uri = process.env.MongoDB_Prefix + process.env.MongoDB_Username + ":" + process.env.MongoDB_Password + process.env.MongoDB_URL;
 const client = new MongoClient(uri);
-
 const DatabaseName = client.db("SchoolProducts");
-
-var express = require("express");
-var cors = require("cors");
-var app = express();
-var path = require("path");
 
 app.use(cors());
 app.use(express.json());
@@ -22,7 +22,7 @@ let SchoolSubjects = [
                     Location: "Hendon, United Kingdom",
                     price: 200,
                     image: 'images/Maths.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 2,
@@ -31,7 +31,7 @@ let SchoolSubjects = [
                     Location: "Barnet, United Kingdom",
                     price: 200,
                     image: 'images/English.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 3,
@@ -41,7 +41,7 @@ let SchoolSubjects = [
                     Location: "Chelsea, United Kingdom",
                     price: 200,
                     image: 'images/Science.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 4,
@@ -50,7 +50,7 @@ let SchoolSubjects = [
                     Location: "Tottenham, United Kingdom",
                     price: 250,
                     image: 'images/Computer Science.png',
-                    avaliability: 5, 
+                    availability: 7, 
                 },
                 {
                     id: 5,
@@ -60,7 +60,7 @@ let SchoolSubjects = [
                     Location: "Hendon, United Kingdom",
                     price: 150,
                     image: 'images/Economics.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 6,
@@ -69,7 +69,7 @@ let SchoolSubjects = [
                     Location: "Finchley, United Kingdom",
                     price: 100,
                     image: 'images/Geography.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 7,
@@ -79,7 +79,7 @@ let SchoolSubjects = [
                     Location: "Archway, United Kingdom",
                     price: 150,
                     image: 'images/History.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 8,
@@ -89,7 +89,7 @@ let SchoolSubjects = [
                     Location: "Hendon, United Kingdom",
                     price: 100,
                     image: 'images/Religious Studies.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 9,
@@ -98,7 +98,7 @@ let SchoolSubjects = [
                     Location: "Chelsea, United Kingdom",
                     price: 100,
                     image: 'images/Design and Technology.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
                 {
                     id: 10,
@@ -107,7 +107,7 @@ let SchoolSubjects = [
                     Location: "Colindale, United Kingdom",
                     price: 100,
                     image: 'images/Physical Education.png',
-                    avaliability: 5,
+                    availability: 7,
                 },
             ];
 
