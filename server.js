@@ -45,7 +45,7 @@ let SchoolSubjects = [
                     //Subject image
                     image: 'images/Maths.png',
                     //Subject availability
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 2,
@@ -54,7 +54,7 @@ let SchoolSubjects = [
                     Location: "Barnet, United Kingdom",
                     price: 200,
                     image: 'images/English.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 3,
@@ -64,7 +64,7 @@ let SchoolSubjects = [
                     Location: "Chelsea, United Kingdom",
                     price: 200,
                     image: 'images/Science.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 4,
@@ -73,7 +73,7 @@ let SchoolSubjects = [
                     Location: "Tottenham, United Kingdom",
                     price: 250,
                     image: 'images/Computer Science.png',
-                    availability: 7, 
+                    availability: 5, 
                 },
                 {
                     id: 5,
@@ -83,7 +83,7 @@ let SchoolSubjects = [
                     Location: "Hendon, United Kingdom",
                     price: 150,
                     image: 'images/Economics.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 6,
@@ -92,7 +92,7 @@ let SchoolSubjects = [
                     Location: "Finchley, United Kingdom",
                     price: 100,
                     image: 'images/Geography.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 7,
@@ -102,7 +102,7 @@ let SchoolSubjects = [
                     Location: "Archway, United Kingdom",
                     price: 150,
                     image: 'images/History.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 8,
@@ -112,7 +112,7 @@ let SchoolSubjects = [
                     Location: "Hendon, United Kingdom",
                     price: 100,
                     image: 'images/Religious Studies.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 9,
@@ -121,7 +121,7 @@ let SchoolSubjects = [
                     Location: "Chelsea, United Kingdom",
                     price: 100,
                     image: 'images/Design and Technology.png',
-                    availability: 7,
+                    availability: 5,
                 },
                 {
                     id: 10,
@@ -130,7 +130,7 @@ let SchoolSubjects = [
                     Location: "Colindale, United Kingdom",
                     price: 100,
                     image: 'images/Physical Education.png',
-                    availability: 7,
+                    availability: 5,
                 },
             ];
 
