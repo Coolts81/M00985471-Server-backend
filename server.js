@@ -1,29 +1,50 @@
+//Load the express framework, used to create the server
 var express = require("express");
 
+//Port the server listens on, port 3000
 const port = process.env.PORT || 3000;
+//Create the express app
 var app = express();
+//Import Cors, which lets the vue framework to make requests to the server
 var cors = require("cors");
+//Import path, helps to build file
 var path = require("path");
 
+//Having the private database details and storing it into config.env
 require('dotenv').config({ path: './config.env' });
 
+//Import the MongoDB client and ObjectId
 const { MongoClient, ObjectId } = require('mongodb');
+//Build the MongoDB connection string from the values stored in config.env
 const uri = process.env.MongoDB_Prefix + process.env.MongoDB_Username + ":" + process.env.MongoDB_Password + process.env.MongoDB_URL;
+//Create the MongoDB client using the connection string
 const client = new MongoClient(uri);
+//Containing the database SchoolProducts, containing the lessons and orders file
 const DatabaseName = client.db("SchoolProducts");
 
+//Allow requests from other domains
 app.use(cors());
+//Letting the server read in JSON sent in request bodies
 app.use(express.json());
 
+//Create SchoolSubjects array, containing id, name, description, description2, location, price, image, availability for all subjects displayed
 let SchoolSubjects = [
     {
+        //Subject id
         id: 1,
+        //Subject name
         name: "Maths",
+        //Subject description
         description: "Purchase maths if your child is interested into the study of numbers and symbols",
+                    //Subject description 2
                     description2: "Maths is the language in which God has written the universe",
+                    //Subject location
                     Location: "Hendon, United Kingdom",
+                    //Subject price
                     price: 200,
+                    //Subject image
                     image: 'images/Maths.png',
+                    //Subject availability
                     availability: 7,
                 },
                 {
@@ -113,6 +134,7 @@ let SchoolSubjects = [
                 },
             ];
 
+//(app) Listens for port response
 app.listen(port, function(){
     console.log("App started on port " + port);
 });
@@ -132,6 +154,7 @@ app.use("/images", function(request, response){
     response.status(404).send("Image not found!");
 });
 
+// POST /subjectorders: saves a new order sent by the frontend into the Orders collection
 app.post("/subjectorders", async function(request, response){
     let mainbody = request.body;
     let collection = DatabaseName.collection("Orders");
@@ -139,11 +162,13 @@ app.post("/subjectorders", async function(request, response){
     response.json(result);
 });
 
+// PUT /lessons/:_id: updates one lesson (e.g. its availability) using the _id in the URL
 app.put("/lessons/:_id", async function(request, response) {
     var mainbody = request.body;
     let collection = await DatabaseName.collection("Lessons");
     let tempid = request.params._id;
 
+    // Find the lesson whose _id matches (the text id is converted into a MongoDB ObjectId)
     const query = {_id: new ObjectId(tempid)};
     const updates = {
         $set: request.body
@@ -153,12 +178,14 @@ app.put("/lessons/:_id", async function(request, response) {
     console.log(result);
 });
 
+// GET /lessons: returns all lessons from the Lessons collection as JSON
 app.get("/lessons", async function(request, response){
     let collection = await DatabaseName.collection("Lessons");
     let results = await collection.find({}).toArray();
     response.json(results);
 });
 
+// Catch-all: runs when no route above matched the request, and returns a 404 "Page not found" message
 app.use(function(request, response, next){
     response.status(404).send("Page not found");
 });

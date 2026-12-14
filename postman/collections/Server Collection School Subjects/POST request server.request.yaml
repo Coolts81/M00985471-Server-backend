@@ -1,0 +1,38 @@
+$kind: http-request
+url: "{{base_url}}/subjectorders"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: ""
+    value: ""
+    disabled: true
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstname\": \"tobi\",\r
+
+    \    \"lastname\": \"aikulola\",\r
+
+    \    \"phonenumber\": \"02983848599\",\r
+
+    \    \"cartID\": [8, 6, 6, 6, 6, 6, 6, 6]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status test\", function() {\r
+
+      \    pm.response.to.have.status(200);  \r
+
+      \    var json = pm.response.json();\r
+
+      \    pm.expect(json.acknowledged).to.equal(true);\r
+
+      \    pm.environment.set(\"new_test_order_id\", json.insertedId);\r
+
+      });"
+    language: text/javascript
+order: 2000

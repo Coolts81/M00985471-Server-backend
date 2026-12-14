@@ -1,0 +1,10 @@
+name: School Subject Store Environment
+values:
+  - key: base_url
+    value: ''
+  - key: acknowledged
+    value: ''
+  - key: insertedId
+    value: ''
+  - key: new_test_order_id
+    value: ''
